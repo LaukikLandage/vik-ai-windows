@@ -10,12 +10,13 @@ Refactored to use modular components:
 import gc
 import time
 import asyncio
+from pathlib import Path
 from typing import Dict, List, Any, Generator, Optional
 import sys
 import os
 
 # Add src directory to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from config import (
     PRIVACY_BATCH_SIZE,

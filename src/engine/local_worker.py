@@ -25,7 +25,7 @@ try:
     OLLAMA_AVAILABLE = True
 except ImportError:
     OLLAMA_AVAILABLE = False
-    print("❌ SECURITY ERROR: ollama package not installed")
+    print("[ERROR] SECURITY ERROR: ollama package not installed")
     print("Install with: pip install ollama")
     sys.exit(1)
 
@@ -68,11 +68,11 @@ class LocalWorker:
         
         # SECURITY CHECK: Enforce local model availability
         if enforce_security:
-            print("\n🔒 SECURITY: Checking local model availability...")
+            print("\n[SECURITY] SECURITY: Checking local model availability...")
             check_local_model_before_processing()
         
         if not OLLAMA_AVAILABLE:
-            print("❌ CRITICAL: Ollama not available")
+            print("[ERROR] CRITICAL: Ollama not available")
             print("Cannot process sensitive data without local model")
             sys.exit(1)
     

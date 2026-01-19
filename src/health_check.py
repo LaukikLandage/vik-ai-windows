@@ -4,6 +4,7 @@ Health Check Module for Finance GraphRAG
 """
 
 import os
+from pathlib import Path
 import requests
 from typing import Tuple, Dict
 from dotenv import load_dotenv

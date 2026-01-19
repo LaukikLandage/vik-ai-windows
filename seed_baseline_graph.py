@@ -7,12 +7,13 @@ Seed Baseline Graph - Load baseline data into Neo4j
 import json
 import os
 import sys
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 try:
     from db.neo4j_db import Neo4jDatabase
@@ -48,16 +49,16 @@ def seed_supply_chain(db: Neo4jDatabase, data: dict):
         
         for company in tier.get('companies', []):
             # Create Company node
-                query = """
-                MERGE (c:Company {name: $name})
-                SET c.ticker = $ticker,
-                    c.country = $country,
+            query = """
+            MERGE (c:Company {name: $name})
+            SET c.ticker = $ticker,
+                c.country = $country,
                 c.role = $role,
                 c.tier = $tier,
                 c.tier_name = $tier_name,
                 c.market_share = $market_share,
                 c.criticality = $criticality,
-                    c.updated_at = datetime()
+                c.updated_at = datetime()
             RETURN c.name as name
             """
             
@@ -352,7 +353,7 @@ def main():
     
     # Load JSON data
     json_path = "data/baseline/supply_chain_mapping.json"
-    if not os.path.exists(json_path):
+    if not Path(json_path):
         print(f"❌ JSON file not found: {json_path}")
         return
     

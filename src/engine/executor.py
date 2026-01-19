@@ -5,12 +5,13 @@ Planner-Executor 패턴: Executor 모듈
 
 import logging
 import sys
+from pathlib import Path
 import os
 from typing import Literal, List
 from neo4j import GraphDatabase
 
 # src 디렉토리를 Python path에 추가
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from models.neo4j_models import Neo4jQueryResult, GraphStats
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD

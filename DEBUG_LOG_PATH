@@ -1,0 +1,25 @@
+{"location": "langgraph_workflow.py:56", "message": "AgenticWorkflow init entry", "data": {"has_engine": false, "has_mcp": true, "has_neo4j": true}, "timestamp": 1768807403653.7085, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H2,H3"}
+{"location": "langgraph_workflow.py:67", "message": "Before agent init", "data": {}, "timestamp": 1768807403653.7085, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:82", "message": "After agent init", "data": {}, "timestamp": 1768807403680.456, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:85", "message": "Before graph build", "data": {}, "timestamp": 1768807403680.456, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:90", "message": "After graph build", "data": {"graph_ready": true}, "timestamp": 1768807403687.466, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:56", "message": "AgenticWorkflow init entry", "data": {"has_engine": false, "has_mcp": true, "has_neo4j": true}, "timestamp": 1768807543154.5007, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H2,H3"}
+{"location": "langgraph_workflow.py:67", "message": "Before agent init", "data": {}, "timestamp": 1768807543154.5007, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:82", "message": "After agent init", "data": {}, "timestamp": 1768807543182.014, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:85", "message": "Before graph build", "data": {}, "timestamp": 1768807543182.014, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:90", "message": "After graph build", "data": {"graph_ready": true}, "timestamp": 1768807543186.0452, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:56", "message": "AgenticWorkflow init entry", "data": {"has_engine": false, "has_mcp": true, "has_neo4j": true}, "timestamp": 1768809429934.8774, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H2,H3"}
+{"location": "langgraph_workflow.py:67", "message": "Before agent init", "data": {}, "timestamp": 1768809429934.8774, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:82", "message": "After agent init", "data": {}, "timestamp": 1768809429961.2234, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:85", "message": "Before graph build", "data": {}, "timestamp": 1768809429961.2234, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:90", "message": "After graph build", "data": {"graph_ready": true}, "timestamp": 1768809429966.5623, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:56", "message": "AgenticWorkflow init entry", "data": {"has_engine": false, "has_mcp": true, "has_neo4j": true}, "timestamp": 1768809796065.5127, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H2,H3"}
+{"location": "langgraph_workflow.py:67", "message": "Before agent init", "data": {}, "timestamp": 1768809796065.5127, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:82", "message": "After agent init", "data": {}, "timestamp": 1768809796090.4048, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:85", "message": "Before graph build", "data": {}, "timestamp": 1768809796090.4048, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:90", "message": "After graph build", "data": {"graph_ready": true}, "timestamp": 1768809796090.4048, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:56", "message": "AgenticWorkflow init entry", "data": {"has_engine": false, "has_mcp": true, "has_neo4j": true}, "timestamp": 1768810218646.8027, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H2,H3"}
+{"location": "langgraph_workflow.py:67", "message": "Before agent init", "data": {}, "timestamp": 1768810218646.8027, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:82", "message": "After agent init", "data": {}, "timestamp": 1768810218662.5664, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:85", "message": "Before graph build", "data": {}, "timestamp": 1768810218662.5664, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}
+{"location": "langgraph_workflow.py:90", "message": "After graph build", "data": {"graph_ready": true}, "timestamp": 1768810218680.2551, "sessionId": "debug-session", "runId": "run1", "hypothesisId": "H3"}

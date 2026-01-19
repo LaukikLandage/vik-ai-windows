@@ -4,26 +4,63 @@ Enterprise-grade financial intelligence system powered by knowledge graphs.
 
 ## 🚀 Quick Start
 
-```bash
-# 1. Install dependencies
+### Windows
+
+```powershell
+# 1. Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate
+
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# 2. Start Neo4j (Docker)
+# 3. Start Neo4j (Docker)
+docker run -d `
+  --name neo4j `
+  -p 7474:7474 -p 7687:7687 `
+  -e NEO4J_AUTH=neo4j/password `
+  neo4j:latest
+
+# 4. Configure environment
+copy .env.backup .env
+# Edit .env with your settings
+
+# 5. Start services (simple startup)
+python start.py
+
+# OR for development with auto-reload
+python restart.py
+```
+
+### macOS / Linux
+
+```bash
+# 1. Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Start Neo4j (Docker)
 docker run -d \
   --name neo4j \
   -p 7474:7474 -p 7687:7687 \
   -e NEO4J_AUTH=neo4j/password \
   neo4j:latest
 
-# 3. Configure environment
+# 4. Configure environment
 cp .env.backup .env
 # Edit .env with your settings
 
-# 4. Start services
-./start.sh
+# 5. Start services (simple startup)
+python start.py
+
+# OR for development with auto-reload
+python restart.py
 ```
 
-Visit: http://localhost:8501
+**Then visit:** http://localhost:8501
 
 ## ✨ Features
 

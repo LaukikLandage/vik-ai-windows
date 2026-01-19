@@ -4,6 +4,8 @@ Manages environment variables and model settings with strict typing
 """
 
 import os
+import tempfile
+from pathlib import Path
 from typing import Literal, Dict, Any
 
 try:
@@ -36,7 +38,9 @@ LOCAL_MODELS: Dict[str, str | int] = {
 }
 
 # GraphRAG working directory (writable location to prevent permission issues)
-WORKING_DIR: str = os.getenv("GRAPH_WORKING_DIR", "/tmp/graph_storage_hybrid")
+# Uses system temp directory on Windows, /tmp on Unix-like systems
+_default_work_dir = Path(tempfile.gettempdir()) / "graph_storage_hybrid"
+WORKING_DIR: str = os.getenv("GRAPH_WORKING_DIR", _default_work_dir)
 
 # Development mode (limits text size for faster testing)
 DEV_MODE: bool = os.getenv("DEV_MODE", "false").lower() in ("true", "1", "yes")
@@ -100,8 +104,9 @@ def validate_config() -> bool:
     
     # Non-critical warnings
     if not TAVILY_API_KEY:
-        print("⚠️  TAVILY_API_KEY not set. Tavily Search unavailable.")
-        print("💡 Get key at: https://tavily.com/")
+        print("[WARN] TAVILY_API_KEY not set. Tavily Search unavailable.")
+        print("[INFO] Get key at: https://tavily.com/")
+
     
     return True
 
@@ -208,23 +213,23 @@ def print_config() -> None:
     """Display current configuration settings"""
     models = get_models()
     print("=" * 50)
-    print("📋 VIK AI Hybrid GraphRAG Configuration")
+    print("[CONFIG] VIK AI Hybrid GraphRAG Configuration")
     print("=" * 50)
-    print(f"🔧 Mode: {RUN_MODE}")
-    print(f"📁 Working Dir: {WORKING_DIR}")
-    print(f"🤖 LLM: {models['llm']}")
-    print(f"🔢 Embedding: {models['embedding']} (dim: {models['embedding_dim']})")
+    print(f"[MODE] Mode: {RUN_MODE}")
+    print(f"[DIR] Working Dir: {WORKING_DIR}")
+    print(f"[LLM] LLM: {models['llm']}")
+    print(f"[EMB] Embedding: {models['embedding']} (dim: {models['embedding_dim']})")
     if RUN_MODE == "API":
-        print(f"🔑 OpenAI API: {'✅' if OPENAI_API_KEY else '❌'}")
-    print(f"🗄️  Neo4j Auto Export: {'✅' if NEO4J_AUTO_EXPORT else '❌'}")
+        print(f"[API] OpenAI API: {('ON' if OPENAI_API_KEY else 'OFF')}")
+    print(f"[NEO4J] Neo4j Auto Export: {('ON' if NEO4J_AUTO_EXPORT else 'OFF')}")
     if NEO4J_AUTO_EXPORT:
-        print(f"🔗 Neo4j URI: {'✅' if NEO4J_URI else '❌'}")
-    print(f"🔌 MCP Lazy Load: {'✅' if MCP_LAZY_LOAD else '❌'}")
-    print(f"🔍 Tavily API: {'✅' if TAVILY_API_KEY else '❌'}")
-    print(f"🏗️  Domain Schema: {'✅' if ENABLE_DOMAIN_SCHEMA else '❌'}")
+        print(f"[URI] Neo4j URI: {('SET' if NEO4J_URI else 'NOT SET')}")
+    print(f"[MCP] MCP Lazy Load: {('ON' if MCP_LAZY_LOAD else 'OFF')}")
+    print(f"[TAVILY] Tavily API: {('SET' if TAVILY_API_KEY else 'NOT SET')}")
+    print(f"[SCHEMA] Domain Schema: {('ON' if ENABLE_DOMAIN_SCHEMA else 'OFF')}")
     if ENABLE_DOMAIN_SCHEMA:
-        print(f"🤖 Classification Model: {DOMAIN_CLASSIFICATION_MODEL}")
-    print(f"🔒 Privacy Mode: {'✅' if PRIVACY_MODE else '❌'}")
+        print(f"[CLASS] Classification Model: {DOMAIN_CLASSIFICATION_MODEL}")
+    print(f"[PRIVACY] Privacy Mode: {('ON' if PRIVACY_MODE else 'OFF')}")
     if PRIVACY_MODE:
         print(f"   Chunk Size: {PRIVACY_CHUNK_SIZE} | Batch: {PRIVACY_BATCH_SIZE} | Max Memory: {PRIVACY_MAX_MEMORY_MB}MB")
     print("=" * 50)

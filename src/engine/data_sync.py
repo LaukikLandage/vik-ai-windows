@@ -9,10 +9,11 @@ from typing import Dict, List, Any
 from neo4j import GraphDatabase
 import asyncio
 import sys
+from pathlib import Path
 import os
 
 # Add parent directory to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
 
@@ -314,6 +315,7 @@ def manual_sync():
 
 if __name__ == "__main__":
     import sys
+    from pathlib import Path
     
     if len(sys.argv) > 1 and sys.argv[1] == '--schedule':
         # Scheduled mode

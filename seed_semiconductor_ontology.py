@@ -5,10 +5,11 @@ Semiconductor Industry Ontology - Comprehensive Supply Chain Model
 """
 
 import sys
+from pathlib import Path
 import os
 from neo4j import GraphDatabase
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
 
 def run_query(driver, query):

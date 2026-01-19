@@ -8,10 +8,15 @@ from contextlib import asynccontextmanager
 import uvicorn
 import os
 import sys
+from pathlib import Path
 
 # src 디렉토리를 Python path에 추가해요!
 # 이렇게 하면 'from engine import ...' 같은 import가 작동해요!
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(Path(__file__).parent))
+
+# Debug log path (cross-platform)
+DEBUG_LOG_PATH = Path.home() / '.finance_graphrag' / 'debug.log'
+DEBUG_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 # engine 모듈에서 HybridGraphRAGEngine을 가져와요!
 from engine import HybridGraphRAGEngine
@@ -119,22 +124,22 @@ async def lifespan(app: FastAPI):
     # Agentic Workflow 초기화
     # #region agent log
     import json
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"app.py:70","message":"Agentic Workflow init start","data":{"engine_ready":engine is not None,"mcp_ready":mcp_manager is not None,"neo4j_ready":neo4j_db is not None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H2,H4"})+'\n')
     # #endregion
     try:
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:72","message":"Before import AgenticWorkflow","data":{},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H5"})+'\n')
         # #endregion
         from agents.langgraph_workflow import AgenticWorkflow
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:73","message":"After import AgenticWorkflow","data":{"class_type":str(type(AgenticWorkflow))},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H5"})+'\n')
         # #endregion
         print("🔧 Agentic Workflow 초기화 중...")
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:74","message":"Before AgenticWorkflow instantiation","data":{},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H2,H3"})+'\n')
         # #endregion
         agentic_workflow = AgenticWorkflow(
@@ -143,14 +148,14 @@ async def lifespan(app: FastAPI):
             neo4j_db=neo4j_db
         )
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:79","message":"After AgenticWorkflow instantiation","data":{"workflow_ready":agentic_workflow is not None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H3"})+'\n')
         # #endregion
         print("✅ Agentic Workflow 준비 완료!")
     except Exception as e:
         # #region agent log
         import traceback
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:80","message":"Agentic Workflow exception caught","data":{"error_type":type(e).__name__,"error_msg":str(e),"traceback":traceback.format_exc()},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H2,H3,H4,H5"})+'\n')
         # #endregion
         print(f"⚠️ Agentic Workflow 초기화 실패: {e}")
@@ -390,7 +395,7 @@ async def reset_graph():
         backup_dir = f"{engine.working_dir}_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         # 기존 그래프 스토리지가 있으면 백업
-        if os.path.exists(engine.working_dir):
+        if Path(engine.working_dir):
             shutil.move(engine.working_dir, backup_dir)
             print(f"✅ 기존 그래프 백업 완료: {backup_dir}")
         
@@ -400,7 +405,7 @@ async def reset_graph():
         return {
             "message": "그래프가 성공적으로 초기화되었어요!",
             "status": "success",
-            "backup_dir": backup_dir if os.path.exists(backup_dir) else None
+            "backup_dir": backup_dir if backup_dir.exists() else None
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"그래프 초기화 중 에러가 발생했어요: {str(e)}")
@@ -422,7 +427,7 @@ async def visualize():
         # 그래프를 시각화해서 HTML 파일을 생성해요!
         output_path = visualize_graph(working_dir=engine.working_dir, output_file="graph_visualization.html")
         
-        if output_path and os.path.exists(output_path):
+        if output_path and output_path.exists():
             # FileResponse는 "파일을 반환하는" 거예요!
             # 마치 "이 HTML 파일을 브라우저로 보여줘"라는 뜻이에요!
             return FileResponse(
@@ -610,7 +615,7 @@ async def query(request: QueryRequest):
     try:
         # #region agent log
         import json
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:325","message":"Query entry","data":{"question":request.question,"mode":request.mode,"enable_web_search":request.enable_web_search},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H2,H5"})+'\n')
         # #endregion
         
@@ -673,7 +678,7 @@ async def query(request: QueryRequest):
             # Strict Grounding으로 보고서 재생성
             if sources_list:
                 # #region agent log
-                with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+                with open(DEBUG_LOG_PATH, 'a') as f:
                     f.write(__import__('json').dumps({"location":"app.py:567","message":"sources_list before grounding","data":{"count":len(sources_list),"sources":[{"id":s.get("id"),"file":s.get("file"),"excerpt":s.get("excerpt","")[:100]} for s in sources_list[:3]]},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H4"})+'\n')
                 # #endregion
                 # 실제 소스 개수만 사용하도록 제한
@@ -696,7 +701,7 @@ async def query(request: QueryRequest):
                 )
                 response = llm_response.choices[0].message.content.strip()
                 # #region agent log
-                with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+                with open(DEBUG_LOG_PATH, 'a') as f:
                     f.write(__import__('json').dumps({"location":"app.py:584","message":"LLM response before validation","data":{"response_length":len(response),"response_preview":response[:300]},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H5"})+'\n')
                 # #endregion
                 
@@ -706,7 +711,7 @@ async def query(request: QueryRequest):
                 validation_result = validator.validate_response(response)
                 evidence = []
                 # #region agent log
-                with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+                with open(DEBUG_LOG_PATH, 'a') as f:
                     f.write(__import__('json').dumps({"location":"app.py:596","message":"validation result","data":{"confidence":validation_result.get('confidence_score'),"valid_citations":validation_result.get('valid_citations'),"total_citations":validation_result.get('total_citations'),"missing_citations":validation_result.get('missing_citations',[])},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H5"})+'\n')
                 # #endregion
                 
@@ -718,7 +723,7 @@ async def query(request: QueryRequest):
                 if response.strip() == "해당 문서들에서는 관련 정보를 찾을 수 없습니다." and len(sources_list) > 0:
                     print("[WARNING] Strict grounding LLM returned 'no info' despite non-empty sources. Falling back to base GraphRAG answer.")
                     # #region agent log
-                    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+                    with open(DEBUG_LOG_PATH, 'a') as f:
                         f.write(__import__('json').dumps({
                             "location": "app.py:610",
                             "message": "override no-info with base_answer",
@@ -861,7 +866,7 @@ async def query(request: QueryRequest):
             source = "GRAPH_RAG"
         
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:338","message":"Query response","data":{"response":response[:500] if response else None,"response_type":type(response).__name__,"source":source},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H3"})+'\n')
         # #endregion
         
@@ -882,7 +887,7 @@ async def query(request: QueryRequest):
     except Exception as e:
         # #region agent log
         import traceback
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open(DEBUG_LOG_PATH, 'a') as f:
             f.write(json.dumps({"location":"app.py:352","message":"Query error","data":{"error":str(e),"error_type":type(e).__name__,"traceback":traceback.format_exc()},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H4"})+'\n')
         # #endregion
         # except는 "만약 에러가 생기면"이라는 뜻이에요!
@@ -913,7 +918,7 @@ async def ingest_pdf(file: UploadFile = File(...)):
                 detail="Only PDF files are supported"
             )
         
-        print(f"📄 Received PDF upload: {file.filename}")
+        print(f"[PDF] Received PDF upload: {file.filename}")
         
         # Save uploaded file to temp location
         with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as tmp_file:
@@ -921,16 +926,16 @@ async def ingest_pdf(file: UploadFile = File(...)):
             tmp_file.write(content)
             tmp_path = tmp_file.name
         
-        print(f"💾 Saved to: {tmp_path}")
+        print(f"[FILE] Saved to: {tmp_path}")
         
         # SECURITY: Initialize LocalWorker (will check Ollama)
         from engine.local_worker import LocalWorker
         
-        print("🔒 Initializing LocalWorker with security check...")
+        print("[SECURITY] Initializing LocalWorker with security check...")
         worker = LocalWorker(enforce_security=True)
         
         # Process PDF with local model
-        print("🔍 Processing PDF with local Qwen 2.5 Coder...")
+        print("[PROCESS] Processing PDF with local Qwen 2.5 Coder...")
         result = worker.process_pdf(
             pdf_path=tmp_path,
             extract_entities=True,
@@ -940,7 +945,7 @@ async def ingest_pdf(file: UploadFile = File(...)):
         if "error" in result:
             raise HTTPException(status_code=500, detail=result["error"])
         
-        print(f"✅ Extracted {result['sensitive_count']} sensitive items")
+        print(f"[OK] Extracted {result['sensitive_count']} sensitive items")
         
         # Store in Neo4j via integrator
         from engine.integrator import DataIntegrator
@@ -958,12 +963,12 @@ async def ingest_pdf(file: UploadFile = File(...)):
                         'source': file.filename
                     })
             
-            print(f"💾 Storing {len(entities_for_neo4j)} entities in Neo4j...")
+            print(f"[DB] Storing {len(entities_for_neo4j)} entities in Neo4j...")
             integrator.ingest_pdf_entities(entities_for_neo4j)
             
-            print("✅ PDF processing complete")
+            print("[OK] PDF processing complete")
         else:
-            print("⚠️ Neo4j not available, skipping storage")
+            print("[WARN] Neo4j not available, skipping storage")
         
         # Clean up temp file
         Path(tmp_path).unlink()
@@ -985,7 +990,7 @@ async def ingest_pdf(file: UploadFile = File(...)):
         )
     except Exception as e:
         import traceback
-        print(f"❌ PDF processing error: {e}")
+        print(f"[ERROR] PDF processing error: {e}")
         traceback.print_exc()
         raise HTTPException(
             status_code=500,

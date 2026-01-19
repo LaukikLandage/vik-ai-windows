@@ -1,0 +1,187 @@
+FINANCE GRAPHRAG - WINDOWS QUICK START CARD
+===========================================
+
+INITIAL SETUP (First Time Only)
+================================
+
+1. Open PowerShell or Command Prompt
+2. Navigate to Finance_GraphRAG folder:
+   cd C:\Users\YourUsername\Finance_GraphRAG
+
+3. Create virtual environment:
+   python -m venv venv
+
+4. Activate it (PowerShell):
+   venv\Scripts\Activate.ps1
+   
+   OR (Command Prompt):
+   venv\Scripts\activate.bat
+
+5. Install dependencies:
+   pip install -r requirements.txt
+
+6. Configure environment:
+   copy .env.backup .env
+   
+   Then edit .env with:
+   - OPENAI_API_KEY=your_key
+   - NEO4J_PASSWORD=your_password
+
+7. Start Neo4j (first time):
+   docker run -d --name neo4j -p 7474:7474 -p 7687:7687 ^
+     -e NEO4J_AUTH=neo4j/password neo4j:latest
+
+8. Start application:
+   python start.py
+
+
+DAILY STARTUP (After Initial Setup)
+====================================
+
+1. Open PowerShell/CMD and navigate to Finance_GraphRAG
+
+2. Activate venv:
+   PowerShell: venv\Scripts\Activate.ps1
+   CMD: venv\Scripts\activate.bat
+
+3. Make sure Docker/Neo4j is running:
+   - Look for Docker icon in system tray
+   - Or run: docker ps (should show neo4j container)
+
+4. Start the app:
+   python start.py
+
+5. Open browser:
+   - Frontend: http://localhost:8501
+   - API Docs: http://localhost:8000/docs
+
+
+DEVELOPMENT MODE (Auto-Reload)
+===============================
+
+Instead of 'python start.py', use:
+   python restart.py
+
+This will automatically restart services when you change code.
+
+
+STOPPING THE APPLICATION
+==========================
+
+Press Ctrl+C in the terminal window.
+
+The script will shut down both services gracefully.
+
+
+TROUBLESHOOTING
+===============
+
+Q: "Python not recognized"
+A: Reinstall Python, check "Add to PATH" during installation
+
+Q: "venv not found after activate"
+A: You're not in the project folder. Run:
+   cd C:\Users\YourUsername\Finance_GraphRAG
+
+Q: "Port 8000 already in use"
+A: Run in new terminal, or kill existing process:
+   netstat -ano | findstr :8000
+   taskkill /PID [PID_number] /F
+
+Q: "Docker/Neo4j not found"
+A: Start Docker Desktop application, wait for startup
+
+Q: "Module not found" error
+A: Make sure venv is activated (see above)
+
+Q: "Cannot connect to localhost:8501"
+A: App not fully started yet. Check console for errors.
+
+
+USEFUL COMMANDS
+===============
+
+Check Python version:
+  python --version
+
+List installed packages:
+  pip list
+
+Check venv status:
+  (venv) indicates venv is active
+
+Deactivate venv:
+  deactivate
+
+Stop Docker container:
+  docker stop neo4j
+
+Remove Neo4j container:
+  docker rm neo4j
+
+Restart everything:
+  (See DEVELOPMENT MODE section)
+
+Access Neo4j browser:
+  http://localhost:7474
+  Username: neo4j
+  Password: password (or what you set)
+
+
+IMPORTANT FILES
+===============
+
+.env             - Your configuration (NEVER commit this!)
+.env.backup      - Template (safe to commit)
+requirements.txt - Python dependencies
+start.py         - Start script (use this!)
+restart.py       - Dev mode (auto-reload)
+
+
+IMPORTANT DIRECTORIES
+=====================
+
+venv/          - Virtual environment (auto-created)
+src/           - Application source code
+data/          - Data files
+logs/          - Application logs
+
+
+FOR MORE HELP
+=============
+
+See: WINDOWS_SETUP.md (full setup guide with troubleshooting)
+See: README.md (features and architecture)
+See: WINDOWS_COMPATIBILITY_REPORT.md (technical changes)
+
+Run validation:
+  python check_windows_compatibility.py
+  python verify_installation.py
+  python run_windows_integration_tests.py
+
+
+QUICK REFERENCE
+===============
+
+venv created:           venv\Scripts\Activate.ps1
+View logs:              C:\Users\{username}\.finance_graphrag
+Stop services:          Ctrl+C
+Access frontend:        http://localhost:8501
+Access backend API:     http://localhost:8000/docs
+Access Neo4j:           http://localhost:7474
+
+
+REMEMBER
+========
+
+✓ Always activate venv before running pip or python commands
+✓ Always keep Docker Desktop running if using Neo4j
+✓ .env contains secrets - don't commit it to git
+✓ Logs are automatically saved to ~/.finance_graphrag/
+✓ Use 'python start.py' for production runs
+✓ Use 'python restart.py' for development (auto-reload)
+
+
+Created: January 19, 2026
+Last Updated: Windows Compatibility Complete
+Status: Ready for Production

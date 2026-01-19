@@ -4,6 +4,7 @@ Supply Chain Path Reasoning Engine
 """
 
 from typing import List, Dict, Any, Tuple
+from pathlib import Path
 from neo4j import GraphDatabase
 from openai import AsyncOpenAI
 import json
@@ -11,7 +12,7 @@ import asyncio
 
 import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, OPENAI_API_KEY, OPENAI_BASE_URL
 

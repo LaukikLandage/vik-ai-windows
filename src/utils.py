@@ -8,6 +8,7 @@ import re
 from typing import List, Optional, Dict, Any
 from openai import AsyncOpenAI
 from ollama import AsyncClient
+from pathlib import Path
 
 # config에서 설정 가져오기
 from config import (
@@ -16,6 +17,10 @@ from config import (
     API_MODELS,
     LOCAL_MODELS,
 )
+
+# Debug log path (cross-platform)
+DEBUG_LOG_PATH = Path.home() / '.finance_graphrag' / 'debug.log'
+DEBUG_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 # --- [1] OpenAI API 함수들 ---
@@ -40,7 +45,7 @@ async def openai_model_if(
     """
     # #region agent log
     import json
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"utils.py:42","message":"OpenAI LLM call","data":{"prompt_len":len(prompt),"prompt_preview":prompt[:200],"system_prompt":system_prompt[:200] if system_prompt else None,"kwargs":str(kwargs)},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H3,H4"})+'\n')
     # #endregion
     
@@ -62,7 +67,7 @@ async def openai_model_if(
     result = response.choices[0].message.content
     
     # #region agent log
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"utils.py:75","message":"OpenAI LLM response","data":{"response_len":len(result) if result else 0,"response_preview":result[:500] if result else None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H4"})+'\n')
     # #endregion
     
@@ -115,7 +120,7 @@ async def ollama_model_if(
     # #region agent log
     import json
     import re
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"utils.py:115","message":"Ollama LLM call","data":{"prompt_len":len(prompt),"prompt_preview":prompt[:200],"system_prompt":system_prompt[:200] if system_prompt else None,"kwargs":str(kwargs)},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H3,H5"})+'\n')
     # #endregion
     
@@ -152,7 +157,7 @@ async def ollama_model_if(
     result = response['message']['content']
     
     # #region agent log
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"utils.py:165","message":"Ollama LLM response (raw)","data":{"response_len":len(result) if result else 0,"response_preview":result[:500] if result else None,"is_json_request":is_json_request},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H5"})+'\n')
     # #endregion
     
@@ -169,7 +174,7 @@ async def ollama_model_if(
                 result = json_obj_match.group(0)
     
     # #region agent log
-    with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+    with open(DEBUG_LOG_PATH, 'a') as f:
         f.write(json.dumps({"location":"utils.py:185","message":"Ollama LLM response (processed)","data":{"response_len":len(result) if result else 0,"response_preview":result[:500] if result else None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H1,H4"})+'\n')
     # #endregion
     
@@ -323,7 +328,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
     Returns:
         추출된 텍스트
     """
-    if not os.path.exists(pdf_path):
+    if not Path(pdf_path).exists():
         raise FileNotFoundError(f"PDF 파일을 찾을 수 없어요: '{pdf_path}'")
     
     # PyMuPDF 사용 시도
@@ -375,14 +380,14 @@ def extract_text_from_pdf_with_metadata(pdf_path: str) -> List[Dict[str, Any]]:
             ...
         ]
     """
-    if not os.path.exists(pdf_path):
+    if not Path(pdf_path).exists():
         raise FileNotFoundError(f"PDF 파일을 찾을 수 없어요: '{pdf_path}'")
     
     try:
         import fitz  # PyMuPDF
         doc = fitz.open(pdf_path)
         chunks_with_metadata = []
-        source_file = os.path.basename(pdf_path)
+        source_file = Path(pdf_path).name
         
         for page_num, page in enumerate(doc, start=1):
             page_text = page.get_text()

@@ -5,6 +5,7 @@ GraphRAG 인덱싱 결과를 Neo4j에 저장하고, PDF 파싱 기능도 제공�
 
 import os
 import sys
+from pathlib import Path
 from typing import Dict, Optional
 import networkx as nx
 
@@ -24,7 +25,7 @@ except ImportError:
     print("⚠️  neo4j 패키지가 설치되지 않았어요. 'pip install neo4j'로 설치해주세요.")
 
 # src 디렉토리를 Python path에 추가
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
 from utils import extract_text_from_pdf
@@ -195,7 +196,7 @@ class Neo4jDatabase:
         Returns:
             업로드 결과 딕셔너리 (status, message, nodes, edges)
         """
-        if not os.path.exists(graphml_path):
+        if not Path(graphml_path):
             return {
                 "status": "error",
                 "message": f"GraphML 파일을 찾을 수 없어요: {graphml_path}",
@@ -511,12 +512,16 @@ def export_to_neo4j(graphml_path: str, clear_before: bool = False) -> Dict[str, 
 
 # 테스트용 코드
 if __name__ == "__main__":
-    # GraphML 파일 경로
-    graphml_file = "/tmp/graph_storage_hybrid/graph_chunk_entity_relation.graphml"
+    import tempfile
+    from pathlib import Path
     
-    if os.path.exists(graphml_file):
+    # GraphML 파일 경로 (cross-platform)
+    work_dir = Path(tempfile.gettempdir()) / "graph_storage_hybrid"
+    graphml_file = work_dir / "graph_chunk_entity_relation.graphml"
+    
+    if graphml_file.exists():
         print(f"📊 GraphML 파일 발견: {graphml_file}")
-        result = export_to_neo4j(graphml_file, clear_before=False)
+        result = export_to_neo4j(str(graphml_file), clear_before=False)
         print(f"🎉 결과: {result}")
     else:
         print(f"❌ GraphML 파일을 찾을 수 없어요: {graphml_file}")

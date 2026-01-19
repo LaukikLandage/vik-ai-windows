@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 from db.neo4j_db import Neo4jDatabase
 from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD

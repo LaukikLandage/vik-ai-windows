@@ -5,6 +5,7 @@ Feedback Loop: Analyst가 정보 부족 감지 시 Collector로 회귀
 """
 
 import uuid
+from pathlib import Path
 from typing import TypedDict, List, Dict, Annotated, Literal
 from langgraph.graph import StateGraph, END, add_messages
 
@@ -15,6 +16,11 @@ from .analyst_agent import AnalystAgent
 from .writer_agent import WriterAgent
 from .memory_manager import get_memory_manager
 
+
+
+# Debug log path (cross-platform)
+DEBUG_LOG_PATH = Path.home() / '.finance_graphrag' / 'debug.log'
+DEBUG_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 class AgenticState(TypedDict):
     """
@@ -66,7 +72,7 @@ class AgenticWorkflow:
         """
         # #region agent log
         import json
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open('DEBUG_LOG_PATH', 'a') as f:
             f.write(json.dumps({"location":"langgraph_workflow.py:56","message":"AgenticWorkflow init entry","data":{"has_engine":engine is not None,"has_mcp":mcp_manager is not None,"has_neo4j":neo4j_db is not None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H2,H3"})+'\n')
         # #endregion
         self.engine = engine
@@ -76,7 +82,7 @@ class AgenticWorkflow:
         
         # 에이전트 초기화
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open('DEBUG_LOG_PATH', 'a') as f:
             f.write(json.dumps({"location":"langgraph_workflow.py:67","message":"Before agent init","data":{},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H3"})+'\n')
         # #endregion
         self.planner = PlannerAgent()
@@ -92,18 +98,18 @@ class AgenticWorkflow:
         )
         self.writer = WriterAgent(neo4j_db=neo4j_db)
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open('DEBUG_LOG_PATH', 'a') as f:
             f.write(json.dumps({"location":"langgraph_workflow.py:82","message":"After agent init","data":{},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H3"})+'\n')
         # #endregion
         
         # 그래프 구축
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open('DEBUG_LOG_PATH', 'a') as f:
             f.write(json.dumps({"location":"langgraph_workflow.py:85","message":"Before graph build","data":{},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H3"})+'\n')
         # #endregion
         self.graph = self._build_graph()
         # #region agent log
-        with open('/Users/gyuteoi/Desktop/graphrag/Finance_GraphRAG/.cursor/debug.log', 'a') as f:
+        with open('DEBUG_LOG_PATH', 'a') as f:
             f.write(json.dumps({"location":"langgraph_workflow.py:90","message":"After graph build","data":{"graph_ready":self.graph is not None},"timestamp":__import__('time').time()*1000,"sessionId":"debug-session","runId":"run1","hypothesisId":"H3"})+'\n')
         # #endregion
     
